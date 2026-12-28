@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, fireEvent, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import MenuAppBar from './MenuAppBar';
 
 describe('MenuAppBar', () => {
@@ -10,7 +11,7 @@ describe('MenuAppBar', () => {
   });
 
   test('should call onDeleteAll when clear all button is clicked', () => {
-    const onDeleteAllMock = jest.fn();
+    const onDeleteAllMock = vi.fn();
     render(
       <MenuAppBar appTitle="" showRemoveAllButton onDeleteAll={onDeleteAllMock} onAddItem={() => {}} />
     );
@@ -20,7 +21,7 @@ describe('MenuAppBar', () => {
   });
 
   test('should call onAddItem when add new item button is clicked', () => {
-    const onAddItemMock = jest.fn();
+    const onAddItemMock = vi.fn();
     render(
       <MenuAppBar appTitle="" showRemoveAllButton onAddItem={onAddItemMock} onDeleteAll={() => {}} />
     );

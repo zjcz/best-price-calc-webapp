@@ -1,13 +1,14 @@
 import { render, fireEvent, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import MaintainItemDialog, { MaintainItemDialogMode } from './MaintainItemDialog';
 import { PriceItem } from '../logic/PriceItem';
 
 describe('MaintainItemDialog', () => {
-  const onSaveItemMock = jest.fn();
-  const onCancelDialogMock = jest.fn();
+  const onSaveItemMock = vi.fn();
+  const onCancelDialogMock = vi.fn();
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   test('renders correctly in add mode', () => {

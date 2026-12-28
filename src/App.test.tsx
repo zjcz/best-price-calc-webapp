@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { vi } from 'vitest';
 import App from './App';
 
 describe('App', () => {
@@ -88,7 +89,7 @@ describe('App', () => {
 
   test('add and delete a new item', () => {
     // mock the window.confirm function to always confirm
-    window.confirm = jest.fn(() => true) // always click 'yes'
+    window.confirm = vi.fn(() => true) // always click 'yes'
 
     render(<App />);
     const addButtonElement = screen.getByRole("button", {name: "add new item"});
@@ -125,7 +126,7 @@ describe('App', () => {
 
   test('add a new item and delete all', () => {
     // mock the window.confirm function to always confirm
-    window.confirm = jest.fn(() => true) // always click 'yes'
+    window.confirm = vi.fn(() => true) // always click 'yes'
 
     render(<App />);
     const addButtonElement = screen.getByRole("button", {name: "add new item"});
