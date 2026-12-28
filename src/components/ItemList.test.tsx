@@ -1,4 +1,5 @@
 import { render, fireEvent, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import ItemList from './ItemList';
 import { PriceItem } from '../logic/PriceItem';
 
@@ -9,8 +10,8 @@ const items = [
 ];
 
 // Mock onDeleteItem and onEditItem functions
-const onDeleteItem = jest.fn();
-const onEditItem = jest.fn();
+const onDeleteItem = vi.fn();
+const onEditItem = vi.fn();
 
 describe('ItemList', () => {
   test('renders the list items', () => {
