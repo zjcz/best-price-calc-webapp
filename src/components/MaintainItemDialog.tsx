@@ -171,8 +171,8 @@ export default function MaintainItemDialog(props: MaintainItemDialogProp) {
               required
               InputProps={{
                 startAdornment: <InputAdornment position="start">{props.currencySymbol}</InputAdornment>,
-                inputMode: 'numeric',
-              }}              
+              }}
+              inputProps={{ inputMode: 'decimal' }}
               label="Item Cost"
               value={currentState.cost}              
               error={currentState.costError}

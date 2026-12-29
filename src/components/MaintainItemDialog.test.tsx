@@ -106,4 +106,55 @@ describe('MaintainItemDialog', () => {
 
     expect(onSaveItemMock).not.toHaveBeenCalled();
   });
+
+  test('sets decimal inputMode on the cost input element in add and edit modes', () => {
+    const { rerender } = render(
+      <MaintainItemDialog
+        mode={MaintainItemDialogMode.Add}
+        item={undefined}
+        currencySymbol="£"
+        onSaveItem={onSaveItemMock}
+        onCancelDialog={onCancelDialogMock}
+      />
+    );
+
+    const addCostInput = screen.getByRole("textbox", {name: 'Item Cost'});
+    expect(addCostInput).toHaveAttribute('inputmode', 'decimal');
+    expect(addCostInput.parentElement).not.toHaveAttribute('inputmode');
+
+    const item = new PriceItem("Item description", 10, 19.99);
+    rerender(
+      <MaintainItemDialog
+        mode={MaintainItemDialogMode.Edit}
+        item={item}
+        currencySymbol="£"
+        onSaveItem={onSaveItemMock}
+        onCancelDialog={onCancelDialogMock}
+      />
+    );
+
+    const editCostInput = screen.getByRole("textbox", {name: 'Item Cost'});
+    expect(editCostInput).toHaveAttribute('inputmode', 'decimal');
+    expect(editCostInput.parentElement).not.toHaveAttribute('inputmode');
+  });
+
+  test('accepts and saves decimal cost values', () => {
+    render(
+      <MaintainItemDialog
+        mode={MaintainItemDialogMode.Add}
+        item={undefined}
+        currencySymbol="£"
+        onSaveItem={onSaveItemMock}
+        onCancelDialog={onCancelDialogMock}
+      />
+    );
+
+    fireEvent.change(screen.getByRole("textbox", {name: 'Description'}), { target: { value: 'Coffee' } });
+    fireEvent.change(screen.getByRole("textbox", {name: 'Item Size'}), { target: { value: '250' } });
+    fireEvent.change(screen.getByRole("textbox", {name: 'Item Cost'}), { target: { value: '4.99' } });
+    fireEvent.click(screen.getByText('Save'));
+
+    expect(onSaveItemMock).toHaveBeenCalledTimes(1);
+    expect(onSaveItemMock).toHaveBeenCalledWith('', 'Coffee', 250, 4.99);
+  });
 });
