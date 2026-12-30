@@ -87,7 +87,7 @@ export default function ItemList(props: ItemListProp) {
   };
 
   return (
-      <List>
+      <List sx={{ maxWidth: 'sm', mx: 'auto' }}>
         {generateListItems(props.items)}
       </List>
   );
