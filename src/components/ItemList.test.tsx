@@ -26,6 +26,14 @@ describe('ItemList', () => {
     expect(screen.getByText('3 units @ 15.00 = 5.00 per unit')).toBeInTheDocument();
   });
 
+  test('limits the list width so it does not stretch on wide screens', () => {
+    render(
+      <ItemList items={items} onDeleteItem={onDeleteItem} onEditItem={onEditItem} />
+    );
+
+    expect(screen.getByRole('list')).toHaveStyle({ maxWidth: '600px' });
+  });
+
   test('calls onDeleteItem when delete button is clicked', () => {
     render(
       <ItemList items={items} onDeleteItem={onDeleteItem} onEditItem={onEditItem} />
